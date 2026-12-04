@@ -1,6 +1,6 @@
 # 4allportal
 
-![Version: 22.1.13](https://img.shields.io/badge/Version-22.1.13-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
+![Version: 22.1.14](https://img.shields.io/badge/Version-22.1.14-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
 
 A Helm chart for 4ALLPORTAL version 3.10.0 and up
 
@@ -230,7 +230,7 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | samba.globalOptions | object | `{}` | Additional smb.conf [global] options, overriding the chart defaults. Example for Adobe files: `{"veto oplock files": "/*.indd/*.idlk/"}`. |
 | samba.image.registry | string | `"quay.io"` |  |
 | samba.image.repository | string | `"samba.org/samba-server"` |  |
-| samba.image.tag | string | `"v0.9"` |  |
+| samba.image.tag | string | `"v0.10"` |  |
 | samba.livenessProbe.enabled | bool | `false` |  |
 | samba.logLevel | int | `1` | smbd log level, written to the pod log. 0 logs almost nothing; 1 adds errors and failed operations; 3 logs every connect and file operation (noisy, for debugging only). |
 | samba.mounts | object | `{}` |  |
