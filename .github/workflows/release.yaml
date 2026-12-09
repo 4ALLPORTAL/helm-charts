@@ -17,6 +17,8 @@ jobs:
     permissions:
       # chart-releaser creates GitHub releases and pushes the index to gh-pages
       contents: write
+      # Keyless Sigstore signing of the released chart packages
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -47,8 +49,25 @@ jobs:
           docker run --rm --volume "$(pwd):/helm-docs" -u "$(id -u)" jnorwood/helm-docs:v1.8.1
 
       - name: Run chart-releaser
+        id: chart-releaser
         uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
         with:
           charts_dir: charts
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Install cosign
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign released chart packages
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          # chart-releaser tags each release as <chart>-<version>, the package's file name
+          for PKG in .cr-release-packages/*.tgz; do
+            TAG="$(basename "$PKG" .tgz)"
+            cosign sign-blob --yes --bundle "$PKG.sigstore.json" "$PKG"
+            gh release upload "$TAG" "$PKG.sigstore.json" --clobber
+          done
