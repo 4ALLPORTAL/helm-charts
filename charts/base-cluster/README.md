@@ -1,6 +1,6 @@
 # base-cluster
 
-![Version: 41.4.6](https://img.shields.io/badge/Version-41.4.6-informational?style=flat-square)
+![Version: 41.4.7](https://img.shields.io/badge/Version-41.4.7-informational?style=flat-square)
 
 A generic, base cluster setup
 
@@ -221,7 +221,7 @@ This helm chart requires flux v2 to be installed (https://fluxcd.io/docs/install
 | speedtest.host | string | `"speedtest"` |  |
 | speedtest.image.registry | string | `"ghcr.io"` |  |
 | speedtest.image.repository | string | `"librespeed/speedtest"` |  |
-| speedtest.image.tag | string | `"6.3.1@sha256:bc34bf69b6c102b23ab81b6e77beb7cce321fb0d3be33ec6e80edef3e9dd8bab"` |  |
+| speedtest.image.tag | string | `"6.3.2@sha256:2cf2125f6cf95578d627914d268260668a03e264e6a4bf7dd907f607ac3252c2"` |  |
 | traefik.additionalArguments | list | `[]` |  |
 | traefik.cipherSuites | list | `[]` |  |
 | traefik.debug.enabled | bool | `false` |  |
