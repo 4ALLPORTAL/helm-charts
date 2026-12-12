@@ -1,6 +1,6 @@
 # base-cluster-v2
 
-![Version: 2.20.10](https://img.shields.io/badge/Version-2.20.10-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.36.4](https://img.shields.io/badge/AppVersion-1.36.4-informational?style=flat-square)
+![Version: 2.20.11](https://img.shields.io/badge/Version-2.20.11-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.36.4](https://img.shields.io/badge/AppVersion-1.36.4-informational?style=flat-square)
 
 Foundational base cluster setup — FluxCD, Traefik ingress,
 cert-manager, ExternalDNS, an internal Librespeed speedtest endpoint, and a
@@ -553,7 +553,7 @@ The older chart remains in this repo for clusters that haven't migrated.
 | speedtest.image.digest | string | `""` |  |
 | speedtest.image.registry | string | `"ghcr.io"` |  |
 | speedtest.image.repository | string | `"librespeed/speedtest"` |  |
-| speedtest.image.tag | string | `"6.3.1@sha256:bc34bf69b6c102b23ab81b6e77beb7cce321fb0d3be33ec6e80edef3e9dd8bab"` |  |
+| speedtest.image.tag | string | `"6.3.2@sha256:2cf2125f6cf95578d627914d268260668a03e264e6a4bf7dd907f607ac3252c2"` |  |
 | speedtest.replicas | int | `2` |  |
 | speedtest.resources.limits.cpu | string | `"200m"` |  |
 | speedtest.resources.limits.memory | string | `"128Mi"` |  |
