@@ -678,6 +678,7 @@ monitoring:
   ##
   ## Alloy routing is not part of this block: point a `loki.write` without a
   ## tenant at `loki-audit-loki-chart.<namespace>.svc:3100` (logs.extraConfig).
+  ## Loki's own metrics are scraped whenever this is on (`integrations.loki`).
   audit:
     enabled: false
     namespace: audit

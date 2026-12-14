@@ -10,7 +10,7 @@ is appended to the `alloy-logs` config, for logs no feature covers.
 `monitoring.k8sMonitoring.logs.extraLogProcessingStages` is added to the pod
 log pipeline itself, e.g. to drop lines before they reach Loki.
 `monitoring.{mimir,loki}.selfMonitoring` adds the `integrations` feature, which
-scrapes Mimir and Loki themselves.
+scrapes Mimir and Loki themselves; `monitoring.audit` adds loki-audit to it.
 
 kube-state-metrics and node-exporter are deployed as this chart's
 `telemetryServices`, feeding `clusterMetrics`/`hostMetrics`.
@@ -147,7 +147,8 @@ spec:
 
     {{- $mimirSelf := .Values.monitoring.mimir.selfMonitoring.enabled }}
     {{- $lokiSelf := and .Values.monitoring.loki.enabled .Values.monitoring.loki.selfMonitoring.enabled }}
-    {{- if or $mimirSelf $lokiSelf }}
+    {{- $auditSelf := .Values.monitoring.audit.enabled }}
+    {{- if or $mimirSelf $lokiSelf $auditSelf }}
     ## Metrics only: the integrations' log stages would also relabel and
     ## rewrite these pods' log lines in podLogsViaLoki.
     integrations:
@@ -170,9 +171,10 @@ spec:
             logs:
               enabled: false
       {{- end }}
-      {{- if $lokiSelf }}
+      {{- if or $lokiSelf $auditSelf }}
       loki:
         instances:
+          {{- if $lokiSelf }}
           - name: loki
             namespaces: [monitoring]
             ## The DHI chart labels its pods loki-chart, not the upstream loki.
@@ -190,6 +192,26 @@ spec:
                   - loki_ingester_chunk_stored_bytes_total
             logs:
               enabled: false
+          {{- end }}
+          {{- if $auditSelf }}
+          ## Always on with audit: a stalled flush to the bucket or a failing
+          ## compactor would otherwise go unnoticed.
+          - name: loki-audit
+            namespaces: [{{ .Values.monitoring.audit.namespace }}]
+            labelSelectors:
+              app.kubernetes.io/name: loki-chart
+              app.kubernetes.io/instance: loki-audit
+              app.kubernetes.io/component: single-binary
+            metrics:
+              tuning:
+                includeMetrics:
+                  - loki_ingester_chunk_compression_ratio_bucket
+                  - loki_ingester_chunk_compression_ratio_count
+                  - loki_ingester_chunk_compression_ratio_sum
+                  - loki_ingester_chunk_stored_bytes_total
+            logs:
+              enabled: false
+          {{- end }}
       {{- end }}
     {{- end }}
     {{- end }}
