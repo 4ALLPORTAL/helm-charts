@@ -662,6 +662,109 @@ monitoring:
       ## keep lines out of Loki. The k8s-monitoring chart runs it through `tpl`.
       extraLogProcessingStages: ""
 
+  ## Audit logging — a second Loki and Grafana in their own namespace, for logs
+  ## that must outlive the developer logs, stay unchanged and be readable by a
+  ## small group only (API audit log, access logs). Off by default.
+  ##
+  ## The general Loki trusts any X-Scope-OrgID, so a tenant there is no
+  ## boundary. This Loki has no tenants and is reachable only from Alloy, its
+  ## own Grafana and the metrics scraper. Its Grafana is a separate instance: an
+  ## organization in the general Grafana is visible to every server admin.
+  ##
+  ## Storage is an existing S3 bucket. For tamper protection, create it with
+  ## versioning and object lock (COMPLIANCE, at least `retention`) and give the
+  ## credentials no right to delete object versions or change retention. The
+  ## chart does not create the bucket: object lock can only be set at creation.
+  ##
+  ## Alloy routing is not part of this block: point a `loki.write` without a
+  ## tenant at `loki-audit-loki-chart.<namespace>.svc:3100` (logs.extraConfig).
+  audit:
+    enabled: false
+    namespace: audit
+    ## Pod Security Admission level enforced on the namespace.
+    podSecurityLevel: restricted
+    loki:
+      ## Retention of every stream. The bucket's object lock must be at least
+      ## this long, or the compactor's deletes only hit delete markers early.
+      retention: 8760h       ## 365d
+      ## PVC for the WAL and the compactor's working directory, so lines that
+      ## are not yet in the bucket survive a restart.
+      size: 20Gi
+      ## Lines older than this are flushed from the ingester to the bucket.
+      ## Shorter than Loki's 2h default: until the flush a line exists only in
+      ## memory and on the WAL.
+      maxChunkAge: 1h
+      ## Every compaction writes a new index copy. With object lock each copy
+      ## is kept for the full lock period, so compact less often than the 10m
+      ## default.
+      compactionInterval: 2h
+      ## MiB/s and burst, as for the general Loki. Unset keeps Loki's defaults.
+      ingestionRateMB: null
+      ingestionBurstSizeMB: null
+      ## Date of the first schema period. Any date before the first write.
+      schemaFrom: "2026-01-01"
+      s3:
+        ## host:port of the S3 endpoint, without scheme.
+        endpoint: ""
+        bucket: ""
+        region: us-east-1
+        ## Plain HTTP to the endpoint.
+        insecure: false
+        ## Secret in the audit namespace with keys AWS_ACCESS_KEY_ID and
+        ## AWS_SECRET_ACCESS_KEY.
+        existingSecret: ""
+      ## CiliumNetworkPolicy egress rules to reach the object store. The policy
+      ## allows nothing else besides DNS, so without one Loki cannot write.
+      ## A Rook RGW on the host network needs node identities, e.g.
+      ##   - toEntities: [host, remote-node]
+      ##     toPorts:
+      ##       - ports:
+      ##           - port: "80"
+      ##             protocol: TCP
+      objectStoreEgress: []
+      ## Merged into Loki's config last, e.g. to switch the S3 client.
+      structuredConfig: {}
+      resources:
+        requests:
+          cpu: 250m
+          memory: 512Mi
+        limits:
+          cpu: "1"
+          memory: 2Gi
+    grafana:
+      ## Published as <host>.<clusterName>.<baseDomain>.
+      host: grafana-audit
+      ## Secret in the audit namespace with keys `admin-user` and
+      ## `admin-password`. Keep the password as a break-glass credential.
+      existingAdminSecret: ""
+      ## Login only through the IdP, required. Same fields as
+      ## monitoring.grafana.oidc; the login form is always off.
+      oidc:
+        name: SSO
+        ## Secret in the audit namespace with `GF_AUTH_GENERIC_OAUTH_CLIENT_ID`
+        ## and `GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET`.
+        existingSecret: ""
+        clientAuthentication: ""
+        scopes: "openid profile email"
+        authUrl: ""
+        tokenUrl: ""
+        apiUrl: ""
+        ## Space-separated group IDs from the `groups` claim. Required: a login
+        ## outside these groups is refused.
+        allowedGroups: ""
+        ## JMESPath to Admin, Editor or Viewer. Viewers cannot use Explore, so
+        ## readers need Editor. A login that maps to no role is refused.
+        ##   contains(groups, '<admin-gid>') && 'Admin' || 'Editor'
+        roleAttributePath: ""
+        oauthAllowInsecureEmailLookup: false
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: "1"
+          memory: 512Mi
+
   ## Prometheus Node Exporter — host CPU/memory/disk/network metrics.
   ## Deployed as a k8s-monitoring telemetryService.
   nodeExporter:

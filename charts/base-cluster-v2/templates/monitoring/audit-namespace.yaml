@@ -1,0 +1,17 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.audit.enabled }}
+{{/*
+Audit namespace — `loki-audit` and `grafana-audit` only. Kept apart from
+`monitoring`, whose policies allow any traffic inside that namespace.
+*/}}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Values.monitoring.audit.namespace }}
+  annotations:
+    helm.sh/resource-policy: keep
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+    pod-security.kubernetes.io/enforce: {{ .Values.monitoring.audit.podSecurityLevel }}
+    pod-security.kubernetes.io/audit: {{ .Values.monitoring.audit.podSecurityLevel }}
+    pod-security.kubernetes.io/warn: {{ .Values.monitoring.audit.podSecurityLevel }}
+{{- end }}

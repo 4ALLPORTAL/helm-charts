@@ -1,0 +1,122 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.audit.enabled }}
+{{/*
+loki-audit — single binary, no tenants (auth_enabled: false stores
+everything under `fake`), chunks and index in an existing S3 bucket.
+
+Log deletion requests are refused (deletion_mode: disabled). Retention still
+runs: the compactor removes chunks older than `retention`, which on a
+versioned, locked bucket only adds delete markers until the lock ends.
+*/}}
+{{- $a := .Values.monitoring.audit -}}
+{{- $l := $a.loki -}}
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: loki-audit
+  namespace: {{ $a.namespace }}
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: loki-chart
+      version: {{ include "base-cluster.versions.loki.chart" . | quote }}
+      sourceRef:
+        kind: HelmRepository
+        name: dhi
+        namespace: {{ .Release.Namespace }}
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    remediation:
+      retries: -1
+  values:
+    {{- with .Values.global.imagePullSecretName }}
+    imagePullSecrets:
+      - name: {{ . }}
+    {{- end }}
+    deploymentMode: Monolithic
+    loki:
+      auth_enabled: false
+      commonConfig:
+        replication_factor: 1
+      schemaConfig:
+        configs:
+          - from: {{ $l.schemaFrom | quote }}
+            store: tsdb
+            object_store: s3
+            schema: v13
+            index:
+              prefix: loki_index_
+              period: 24h
+      storage:
+        type: s3
+        bucketNames:
+          chunks: {{ required "monitoring.audit.loki.s3.bucket is required" $l.s3.bucket | quote }}
+          ruler: {{ $l.s3.bucket | quote }}
+          admin: {{ $l.s3.bucket | quote }}
+        s3:
+          endpoint: {{ required "monitoring.audit.loki.s3.endpoint is required" $l.s3.endpoint | quote }}
+          region: {{ $l.s3.region | quote }}
+          accessKeyId: "${AWS_ACCESS_KEY_ID}"
+          secretAccessKey: "${AWS_SECRET_ACCESS_KEY}"
+          s3ForcePathStyle: true
+          insecure: {{ $l.s3.insecure }}
+      ingester:
+        max_chunk_age: {{ $l.maxChunkAge | quote }}
+      limits_config:
+        retention_period: {{ $l.retention | quote }}
+        deletion_mode: disabled
+        {{- range $key, $value := dict "ingestion_rate_mb" $l.ingestionRateMB "ingestion_burst_size_mb" $l.ingestionBurstSizeMB }}
+        {{- if not (kindIs "invalid" $value) }}
+        {{- if le (float64 $value) 0.0 }}
+        {{- fail (printf "monitoring.audit.loki: %s must be > 0, or unset for Loki's default" $key) }}
+        {{- end }}
+        {{ $key }}: {{ float64 $value }}
+        {{- end }}
+        {{- end }}
+      compactor:
+        retention_enabled: true
+        delete_request_store: s3
+        compaction_interval: {{ $l.compactionInterval | quote }}
+      {{- with $l.structuredConfig }}
+      structuredConfig: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    singleBinary:
+      replicas: 1
+      ## The chart already passes -config.expand-env=true.
+      extraEnvFrom:
+        - secretRef:
+            name: {{ required "monitoring.audit.loki.s3.existingSecret is required" $l.s3.existingSecret | quote }}
+      resources: {{- toYaml $l.resources | nindent 8 }}
+      persistence:
+        enabled: true
+        size: {{ $l.size | quote }}
+        {{- with .Values.monitoring.storageClass }}
+        storageClass: {{ . | quote }}
+        {{- end }}
+    backend:        { replicas: 0 }
+    read:           { replicas: 0 }
+    write:          { replicas: 0 }
+    chunksCache:    { enabled: false }
+    resultsCache:   { enabled: false }
+    minio:          { enabled: false }
+    gateway:        { enabled: false }
+    test:           { enabled: false }
+    ## The canary would write its own lines into the audit store.
+    lokiCanary:     { enabled: false }
+    ## Watches ConfigMaps for rules through the API server, which the network
+    ## policy does not allow. There are no rules here.
+    sidecar:
+      rules:
+        enabled: false
+    rbac:
+      namespaced: true
+    monitoring:
+      selfMonitoring:
+        enabled: false
+      lokiCanary:
+        enabled: false
+{{- end }}

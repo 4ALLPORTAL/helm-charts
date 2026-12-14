@@ -1,0 +1,123 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.audit.enabled }}
+{{/*
+grafana-audit — its only datasource is loki-audit. Login only through the
+IdP, limited to `oidc.allowedGroups`; a login that maps to no role is
+refused. No sidecar, no dashboards: nothing outside this release adds a
+datasource.
+*/}}
+{{- $a := .Values.monitoring.audit -}}
+{{- $g := $a.grafana -}}
+{{- $o := $g.oidc -}}
+{{- $clusterDomain := include "base-cluster.clusterDomain" . -}}
+{{- $host := printf "%s.%s" (required "monitoring.audit.grafana.host is required" $g.host) (include "base-cluster.domain" .) -}}
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: grafana-audit
+  namespace: {{ $a.namespace }}
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: grafana-chart
+      version: {{ include "base-cluster.versions.grafana.chart" . | quote }}
+      sourceRef:
+        kind: HelmRepository
+        name: dhi
+        namespace: {{ .Release.Namespace }}
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    remediation:
+      retries: -1
+  values:
+    {{- with .Values.global.imagePullSecretName }}
+    image:
+      pullSecrets:
+        - name: {{ . }}
+    {{- end }}
+    replicas: 1
+    resources: {{- toYaml $g.resources | nindent 6 }}
+    testFramework:
+      enabled: false
+    ## Only the sidecars need API access, and they are off.
+    rbac:
+      create: false
+    admin:
+      existingSecret: {{ required "monitoring.audit.grafana.existingAdminSecret is required" $g.existingAdminSecret | quote }}
+      userKey: admin-user
+      passwordKey: admin-password
+    sidecar:
+      datasources:
+        enabled: false
+      dashboards:
+        enabled: false
+    datasources:
+      datasources.yaml:
+        apiVersion: 1
+        datasources:
+          - name: Loki (audit)
+            uid: loki-audit
+            type: loki
+            access: proxy
+            url: http://loki-audit-loki-chart.{{ $a.namespace }}.svc.{{ $clusterDomain }}:3100
+            isDefault: true
+            editable: false
+    service:
+      type: ClusterIP
+      port: 80
+      targetPort: 3000
+    grafana.ini:
+      server:
+        root_url: https://{{ $host }}
+      analytics:
+        check_for_updates: false
+        reporting_enabled: false
+      auth.generic_oauth:
+        enabled: true
+        name: {{ $o.name | quote }}
+        {{- with $o.clientAuthentication }}
+        client_authentication: {{ . | quote }}
+        {{- end }}
+        scopes: {{ $o.scopes | quote }}
+        auth_url: {{ required "monitoring.audit.grafana.oidc.authUrl is required" $o.authUrl | quote }}
+        token_url: {{ required "monitoring.audit.grafana.oidc.tokenUrl is required" $o.tokenUrl | quote }}
+        api_url: {{ required "monitoring.audit.grafana.oidc.apiUrl is required" $o.apiUrl | quote }}
+        groups_attribute_path: groups
+        allowed_groups: {{ required "monitoring.audit.grafana.oidc.allowedGroups is required" $o.allowedGroups | quote }}
+        role_attribute_path: {{ required "monitoring.audit.grafana.oidc.roleAttributePath is required" $o.roleAttributePath | quote }}
+        role_attribute_strict: true
+        allow_sign_up: true
+        auto_login: true
+      auth:
+        oauth_auto_login: true
+        disable_login_form: true
+        oauth_allow_insecure_email_lookup: {{ $o.oauthAllowInsecureEmailLookup }}
+    envFromSecret: {{ required "monitoring.audit.grafana.oidc.existingSecret is required" $o.existingSecret | quote }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana-audit
+  namespace: {{ $a.namespace }}
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+spec:
+  tls:
+    - hosts:
+        - {{ $host | quote }}
+  rules:
+    - host: {{ $host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: grafana-audit-grafana-chart
+                port:
+                  number: 80
+{{- end }}

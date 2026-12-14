@@ -1,6 +1,6 @@
 # base-cluster-v2
 
-![Version: 2.20.11](https://img.shields.io/badge/Version-2.20.11-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.36.4](https://img.shields.io/badge/AppVersion-1.36.4-informational?style=flat-square)
+![Version: 2.21.0](https://img.shields.io/badge/Version-2.21.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.36.4](https://img.shields.io/badge/AppVersion-1.36.4-informational?style=flat-square)
 
 Foundational base cluster setup — FluxCD, Traefik ingress,
 cert-manager, ExternalDNS, an internal Librespeed speedtest endpoint, and a
@@ -382,6 +382,43 @@ The older chart remains in this repo for clusters that haven't migrated.
 | metricsServer.resources.limits.memory | string | `"256Mi"` |  |
 | metricsServer.resources.requests.cpu | string | `"50m"` |  |
 | metricsServer.resources.requests.memory | string | `"64Mi"` |  |
+| monitoring.audit.enabled | bool | `false` |  |
+| monitoring.audit.grafana.existingAdminSecret | string | `""` |  |
+| monitoring.audit.grafana.host | string | `"grafana-audit"` |  |
+| monitoring.audit.grafana.oidc.allowedGroups | string | `""` |  |
+| monitoring.audit.grafana.oidc.apiUrl | string | `""` |  |
+| monitoring.audit.grafana.oidc.authUrl | string | `""` |  |
+| monitoring.audit.grafana.oidc.clientAuthentication | string | `""` |  |
+| monitoring.audit.grafana.oidc.existingSecret | string | `""` |  |
+| monitoring.audit.grafana.oidc.name | string | `"SSO"` |  |
+| monitoring.audit.grafana.oidc.oauthAllowInsecureEmailLookup | bool | `false` |  |
+| monitoring.audit.grafana.oidc.roleAttributePath | string | `""` |  |
+| monitoring.audit.grafana.oidc.scopes | string | `"openid profile email"` |  |
+| monitoring.audit.grafana.oidc.tokenUrl | string | `""` |  |
+| monitoring.audit.grafana.resources.limits.cpu | string | `"1"` |  |
+| monitoring.audit.grafana.resources.limits.memory | string | `"512Mi"` |  |
+| monitoring.audit.grafana.resources.requests.cpu | string | `"100m"` |  |
+| monitoring.audit.grafana.resources.requests.memory | string | `"128Mi"` |  |
+| monitoring.audit.loki.compactionInterval | string | `"2h"` |  |
+| monitoring.audit.loki.ingestionBurstSizeMB | string | `nil` |  |
+| monitoring.audit.loki.ingestionRateMB | string | `nil` |  |
+| monitoring.audit.loki.maxChunkAge | string | `"1h"` |  |
+| monitoring.audit.loki.objectStoreEgress | list | `[]` |  |
+| monitoring.audit.loki.resources.limits.cpu | string | `"1"` |  |
+| monitoring.audit.loki.resources.limits.memory | string | `"2Gi"` |  |
+| monitoring.audit.loki.resources.requests.cpu | string | `"250m"` |  |
+| monitoring.audit.loki.resources.requests.memory | string | `"512Mi"` |  |
+| monitoring.audit.loki.retention | string | `"8760h"` |  |
+| monitoring.audit.loki.s3.bucket | string | `""` |  |
+| monitoring.audit.loki.s3.endpoint | string | `""` |  |
+| monitoring.audit.loki.s3.existingSecret | string | `""` |  |
+| monitoring.audit.loki.s3.insecure | bool | `false` |  |
+| monitoring.audit.loki.s3.region | string | `"us-east-1"` |  |
+| monitoring.audit.loki.schemaFrom | string | `"2026-01-01"` |  |
+| monitoring.audit.loki.size | string | `"20Gi"` |  |
+| monitoring.audit.loki.structuredConfig | object | `{}` |  |
+| monitoring.audit.namespace | string | `"audit"` |  |
+| monitoring.audit.podSecurityLevel | string | `"restricted"` |  |
 | monitoring.enabled | bool | `false` |  |
 | monitoring.grafana.enabled | bool | `true` |  |
 | monitoring.grafana.existingAdminSecret | string | `""` |  |

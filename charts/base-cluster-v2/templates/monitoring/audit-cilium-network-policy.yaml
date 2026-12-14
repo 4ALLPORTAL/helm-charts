@@ -1,0 +1,110 @@
+{{- if and .Values.monitoring.enabled .Values.monitoring.audit.enabled (eq (include "base-cluster.networkPolicy.type" .) "cilium") }}
+{{/*
+CiliumNetworkPolicies for the audit namespace. Default-deny covers it, so
+these are the only paths in and out.
+
+  audit-loki    — push from alloy-logs, queries from grafana-audit, scrape
+                  from alloy-metrics; egress only to the object store
+  audit-grafana — Traefik ingress; egress to loki-audit and the IdP (443)
+*/}}
+{{- $a := .Values.monitoring.audit }}
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: audit-loki
+  namespace: {{ $a.namespace }}
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+spec:
+  description: "loki-audit — ingress only from alloy-logs, grafana-audit and the metrics scraper; egress only to the object store"
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: loki-audit
+  ingress:
+    ## Memberlist and gRPC between Loki's own processes.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ $a.namespace }}
+            app.kubernetes.io/instance: loki-audit
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/instance: k8s-monitoring-alloy-logs
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/instance: k8s-monitoring-alloy-metrics
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ $a.namespace }}
+            app.kubernetes.io/instance: grafana-audit
+      toPorts:
+        - ports:
+            - port: "3100"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ $a.namespace }}
+            app.kubernetes.io/instance: loki-audit
+    {{- with $a.loki.objectStoreEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    - toEndpoints:
+        - matchLabels: {{- toYaml .Values.global.networkPolicy.dnsLabels | nindent 12 }}
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: audit-grafana
+  namespace: {{ $a.namespace }}
+  labels: {{- include "base-cluster.labels" . | nindent 4 }}
+    app.kubernetes.io/component: audit
+spec:
+  description: "grafana-audit — Traefik ingress; egress to loki-audit and the IdP"
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: grafana-audit
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: traefik-chart
+            io.kubernetes.pod.namespace: traefik
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ $a.namespace }}
+            app.kubernetes.io/instance: loki-audit
+      toPorts:
+        - ports:
+            - port: "3100"
+              protocol: TCP
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels: {{- toYaml .Values.global.networkPolicy.dnsLabels | nindent 12 }}
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+{{- end }}
