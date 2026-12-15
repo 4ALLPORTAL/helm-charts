@@ -8012,6 +8012,24 @@ entries:
     version: 1.0.5
   base-cluster:
   - apiVersion: v2
+    created: "2026-12-15T07:20:32.137744216Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 2.41.0
+    description: A generic, base cluster setup
+    digest: 0959cc45f1930d4c828ec6129b7962f29a0a0e981366b82cfd12f4fdfcc0d0e0
+    home: https://4allportal.com
+    maintainers:
+    - email: j.kraemer@4allportal.com
+      name: jpkraemer-mg
+    - email: d.beer@4allportal.com
+      name: Dominic-Beer
+    name: base-cluster
+    urls:
+    - https://github.com/4ALLPORTAL/helm-charts/releases/download/base-cluster-41.4.8/base-cluster-41.4.8.tgz
+    version: 41.4.8
+  - apiVersion: v2
     created: "2026-12-14T14:05:20.994138423Z"
     dependencies:
     - name: common
@@ -17432,4 +17450,4 @@ entries:
     urls:
     - https://github.com/4ALLPORTAL/helm-charts/releases/download/simple-website-1.0.0/simple-website-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-15T07:18:07.628595025Z"
+generated: "2026-12-15T07:20:32.138372404Z"
