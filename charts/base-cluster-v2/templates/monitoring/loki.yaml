@@ -84,7 +84,6 @@ spec:
     write:          { replicas: 0 }
     chunksCache:    { enabled: false }
     resultsCache:   { enabled: false }
-    minio:          { enabled: false }
     gateway:        { enabled: false }
     test:           { enabled: false }
     lokiCanary:
