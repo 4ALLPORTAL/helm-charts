@@ -236,7 +236,7 @@ spec:
               value: {{ trim (printf "%s %s" "-Dmanagement.server.port=9001 -Dserver.port=8181" (trimPrefix " " (include "fourAllPortal.env.derivateDebugOpts" . ))) | quote }}
 
             - name: JAVA_OPTS
-              value: {{ trim (printf "%s %s" "-Dmanagement.server.port=9000 -Dserver.port=8080" (trimPrefix " " (include "fourAllPortal.env.javaOpts" . ))) | quote }}
+              value: {{ trim (printf "%s %s" "-Dmanagement.server.port=9000 -Dserver.port=8080 -Dmanagement.endpoints.web.exposure.include=prometheus,health -Dmanagement.endpoint.health.probes.enabled=true" (trimPrefix " " (include "fourAllPortal.env.javaOpts" . ))) | quote }}
 
             - name: DERIVATESERVICE_PORT
               value: "8181"
@@ -273,14 +273,13 @@ spec:
               protocol: TCP
           {{- end }}
           {{- if and (not .Values.fourAllPortal.debug) .Values.fourAllPortal.livenessProbe.enabled }}
+          # Spring Boot liveness group on the management port: JVM and Spring context only.
+          # It must not touch shared storage or the database (/health writes to the data volume),
+          # because a restart does not fix a storage stall.
           livenessProbe:
-            exec:
-              command:
-                - bash
-                - -c
-                - |
-                  timeout {{ .Values.fourAllPortal.livenessProbe.timeoutSeconds }} curl --silent -f localhost:8080/health &&
-                  timeout 1 ls -d /4allportal/data && timeout 1 ls -d /4allportal/assets
+            httpGet:
+              path: /actuator/health/liveness
+              port: 9000
             failureThreshold: {{ .Values.fourAllPortal.livenessProbe.failureThreshold }}
             initialDelaySeconds: {{ .Values.fourAllPortal.livenessProbe.initialDelaySeconds }}
             periodSeconds: {{ .Values.fourAllPortal.livenessProbe.periodSeconds }}
