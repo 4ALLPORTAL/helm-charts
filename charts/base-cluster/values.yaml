@@ -87,7 +87,7 @@ speedtest:
     repository: librespeed/speedtest
     ## Pinned as `<version>@sha256:...` in one value so Renovate bumps tag
     ## and digest together. `latest` is LibreSpeed's untested master build.
-    tag: "6.3.1@sha256:bc34bf69b6c102b23ab81b6e77beb7cce321fb0d3be33ec6e80edef3e9dd8bab"
+    tag: "6.3.3@sha256:01c83d98e8226823b016f14212bfe477aafe9d185af4d75724833f0ce6b268a7"
 
 sealedsecrets:
   enabled: false
