@@ -8,9 +8,15 @@ name: Sync CODEOWNERS and Docs
       - charts/*/Chart.yaml
       - .github/CODEOWNERS
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-26.04
+    permissions:
+      # Pushes regenerated CODEOWNERS and README commits
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:

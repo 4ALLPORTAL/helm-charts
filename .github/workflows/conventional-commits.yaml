@@ -1,6 +1,9 @@
 "on":
   - push
 
+permissions:
+  contents: read
+
 jobs:
   cog_check_job:
     runs-on: ubuntu-latest
