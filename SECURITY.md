@@ -27,6 +27,9 @@ Once a fixed chart version is released, we publish a GitHub security advisory an
 unless you prefer to stay anonymous. Please give us reasonable time to release a fix before
 you disclose the vulnerability publicly.
 
-Vulnerabilities in the container images or upstream charts these charts deploy should be
-reported to their respective projects.
+## Scope
 
+This policy covers the charts in this repository. Please report vulnerabilities in:
+
+- 4ALLPORTAL container images: by email to <security@4allportal.com>
+- third-party container images or upstream charts: to their respective projects
