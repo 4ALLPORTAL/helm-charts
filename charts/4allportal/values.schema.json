@@ -652,6 +652,12 @@
                 "schedule": {
                   "type": "string"
                 },
+                "exclude": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "priorityClassName": {
                   "type": "string"
                 },

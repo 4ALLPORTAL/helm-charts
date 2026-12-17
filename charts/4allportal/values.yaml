@@ -388,6 +388,11 @@ backups:
       policy: {}
     password: ""
     schedule: ""
+    # restic exclude patterns. The indexer creates and deletes its state files
+    # while it runs, which fails the backup when one vanishes mid-scan.
+    exclude:
+      - /stash-data/**/.health*.check
+      - /stash-data/**/cefs/folder/file_system_indexer
     # Used as is; does not fall back to global.priorityClassName.
     priorityClassName: ""
     resources:
