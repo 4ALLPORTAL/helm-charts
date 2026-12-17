@@ -1,6 +1,6 @@
 # 4allportal
 
-![Version: 22.1.15](https://img.shields.io/badge/Version-22.1.15-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
+![Version: 22.1.16](https://img.shields.io/badge/Version-22.1.16-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
 
 A Helm chart for 4ALLPORTAL version 3.10.0 and up
 
@@ -34,6 +34,8 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | backups.target.s3.endpoint | string | `""` |  |
 | backups.target.s3.secretKey | string | `""` |  |
 | backups.volumes.enabled | bool | `false` |  |
+| backups.volumes.exclude[0] | string | `"/stash-data/**/.health*.check"` |  |
+| backups.volumes.exclude[1] | string | `"/stash-data/**/cefs/folder/file_system_indexer"` |  |
 | backups.volumes.password | string | `""` |  |
 | backups.volumes.priorityClassName | string | `""` |  |
 | backups.volumes.resources.limits.memory | string | `"16Gi"` |  |
