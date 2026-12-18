@@ -116,7 +116,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -184,7 +184,7 @@
       "type": "object",
       "properties": {
         "resources": {
-          "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         }
       },
       "additionalProperties": false
@@ -193,7 +193,7 @@
       "type": "object",
       "properties": {
         "resources": {
-          "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         },
         "minReplicas": {
           "type": "integer",
@@ -463,7 +463,7 @@
       "type": "object",
       "properties": {
         "resources": {
-          "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         }
       },
       "additionalProperties": false
@@ -482,7 +482,7 @@
               "minimum": 1
             },
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             },
             "storage": {
               "type": "object",
@@ -492,7 +492,7 @@
                   "pattern": "[0-9]+(ms|s|m|h|d|w|y)"
                 },
                 "size": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+                  "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
                 }
               },
               "additionalProperties": false
@@ -501,7 +501,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -510,7 +510,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -519,7 +519,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -551,7 +551,7 @@
                       "pattern": "[0-9]+(ms|s|m|h|d|w|y)"
                     },
                     "size": {
-                      "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+                      "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
                     }
                   },
                   "additionalProperties": false
@@ -718,13 +718,13 @@
               }
             },
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             },
             "sidecar": {
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -743,7 +743,7 @@
               "default": false
             },
             "storageSize": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+              "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
             },
             "replicas": {
               "type": "integer",
@@ -755,7 +755,7 @@
               "description": "Log retention in days"
             },
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             },
             "promtail": {
               "type": "object",
@@ -768,7 +768,7 @@
                   "additionalProperties": true
                 },
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -783,7 +783,7 @@
               "type": "boolean"
             },
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             }
           },
           "additionalProperties": false
@@ -829,7 +829,7 @@
               "type": "boolean"
             },
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             },
             "host": {
               "type": "string"
@@ -865,7 +865,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -874,7 +874,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -883,7 +883,7 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 }
               },
               "additionalProperties": false
@@ -892,13 +892,13 @@
               "type": "object",
               "properties": {
                 "resources": {
-                  "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+                  "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
                 },
                 "storage": {
                   "type": "object",
                   "properties": {
                     "size": {
-                      "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+                      "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
                     }
                   },
                   "additionalProperties": false
@@ -977,13 +977,13 @@
       "type": "object",
       "properties": {
         "resources": {
-          "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+          "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
         },
         "webhook": {
           "type": "object",
           "properties": {
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             }
           },
           "additionalProperties": false
@@ -992,7 +992,7 @@
           "type": "object",
           "properties": {
             "resources": {
-              "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.19.16/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+              "$ref": "#/definitions/io.k8s.api.core.v1.ResourceRequirements"
             }
           },
           "additionalProperties": false
@@ -1040,6 +1040,36 @@
         }
       },
       "additionalProperties": false
+    },
+    "io.k8s.api.core.v1.ResourceRequirements": {
+      "description": "ResourceRequirements describes the compute resource requirements.",
+      "properties": {
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "description": "Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/",
+          "type": "object"
+        },
+        "requests": {
+          "additionalProperties": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+          },
+          "description": "Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
     }
   },
   "additionalProperties": false
