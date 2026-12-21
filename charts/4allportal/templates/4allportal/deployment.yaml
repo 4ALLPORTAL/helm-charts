@@ -280,7 +280,8 @@ spec:
                 - -c
                 - |
                   timeout {{ .Values.fourAllPortal.livenessProbe.timeoutSeconds }} curl --silent -f localhost:8080/health &&
-                  timeout 1 ls -d /4allportal/data && timeout 1 ls -d /4allportal/assets
+                  timeout {{ .Values.fourAllPortal.livenessProbe.timeoutSeconds }} ls -d /4allportal/data &&
+                  timeout {{ .Values.fourAllPortal.livenessProbe.timeoutSeconds }} ls -d /4allportal/assets
             failureThreshold: {{ .Values.fourAllPortal.livenessProbe.failureThreshold }}
             initialDelaySeconds: {{ .Values.fourAllPortal.livenessProbe.initialDelaySeconds }}
             periodSeconds: {{ .Values.fourAllPortal.livenessProbe.periodSeconds }}
