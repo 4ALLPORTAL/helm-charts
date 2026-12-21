@@ -3,6 +3,28 @@ entries:
   4allportal:
   - apiVersion: v2
     appVersion: 3.10.62
+    created: "2026-12-21T10:50:33.175523709Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      version: 2.41.0
+    description: A Helm chart for 4ALLPORTAL version 3.10.0 and up
+    digest: 98a2b7ee8d15e71728a5de53e8e8c160da9547ad31be4e05fd0f8ff58e3bd740
+    home: https://4allportal.com
+    icon: https://4allportal.com/wp-content/uploads/2022/07/cropped-4ap_logo.png
+    keywords:
+    - 4ALLPORTAL
+    - DAM
+    - MAM
+    maintainers:
+    - email: j.kraemer@4allportal.com
+      name: jpkraemer-mg
+    name: 4allportal
+    urls:
+    - https://github.com/4ALLPORTAL/helm-charts/releases/download/4allportal-22.1.16/4allportal-22.1.16.tgz
+    version: 22.1.16
+  - apiVersion: v2
+    appVersion: 3.10.62
     created: "2026-12-16T10:10:41.182245922Z"
     dependencies:
     - name: common
@@ -17962,4 +17984,4 @@ entries:
     urls:
     - https://github.com/4ALLPORTAL/helm-charts/releases/download/simple-website-1.0.0/simple-website-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-21T10:06:59.563001085Z"
+generated: "2026-12-21T10:50:33.177215742Z"
