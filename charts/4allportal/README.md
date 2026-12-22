@@ -175,7 +175,7 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | fourAllPortal.persistence.storage.size | string | `"100Gi"` |  |
 | fourAllPortal.podDisruptionBudget | bool | `true` |  |
 | fourAllPortal.readinessProbe.enabled | bool | `true` |  |
-| fourAllPortal.readinessProbe.failureThreshold | int | `3` |  |
+| fourAllPortal.readinessProbe.failureThreshold | int | `2` |  |
 | fourAllPortal.readinessProbe.initialDelaySeconds | int | `0` |  |
 | fourAllPortal.readinessProbe.periodSeconds | int | `5` |  |
 | fourAllPortal.readinessProbe.successThreshold | int | `1` |  |
