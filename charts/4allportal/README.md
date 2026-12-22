@@ -177,7 +177,7 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | fourAllPortal.readinessProbe.enabled | bool | `true` |  |
 | fourAllPortal.readinessProbe.failureThreshold | int | `3` |  |
 | fourAllPortal.readinessProbe.initialDelaySeconds | int | `0` |  |
-| fourAllPortal.readinessProbe.periodSeconds | int | `1` |  |
+| fourAllPortal.readinessProbe.periodSeconds | int | `5` |  |
 | fourAllPortal.readinessProbe.successThreshold | int | `1` |  |
 | fourAllPortal.readinessProbe.timeoutSeconds | int | `5` |  |
 | fourAllPortal.replicas | int | `2` |  |
