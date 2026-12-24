@@ -76,6 +76,13 @@ descheduler (kubernetes-sigs repo) and stash (appscode repo).
 {{- /* renovate: datasource=docker depName=grafana-chart packageName=dhi.io/grafana-chart */ -}}
 {{- define "base-cluster.versions.grafana.chart" -}}14.9.0{{- end -}}
 
+{{/* Grafana image, pinned apart from the chart: DHI republishes chart tags
+     with a newer default image, and Flux does not refetch a chart whose
+     version is unchanged. 13.4.1 fixes CVE-2026-142621. */}}
+
+{{- /* renovate: datasource=docker depName=grafana packageName=dhi.io/grafana */ -}}
+{{- define "base-cluster.versions.grafana.image" -}}13.4.1-debian13{{- end -}}
+
 {{/* k8s-monitoring bundles the Alloy Operator (alloy-metrics/alloy-singleton/
      alloy-logs) plus kube-state-metrics and node-exporter as its own
      telemetryServices toggles. */}}

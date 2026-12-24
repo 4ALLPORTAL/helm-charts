@@ -38,11 +38,14 @@ spec:
     remediation:
       retries: -1
   values:
-    {{- with .Values.global.imagePullSecretName }}
     image:
+      registry: dhi.io
+      repository: grafana
+      tag: {{ include "base-cluster.versions.grafana.image" . | quote }}
+      {{- with .Values.global.imagePullSecretName }}
       pullSecrets:
         - name: {{ . }}
-    {{- end }}
+      {{- end }}
     ## The chart's default download-dashboards init container uses dhi.io/curl,
     ## which is distroless and has no /bin/sh — the init container's `sh -c`
     ## entrypoint fails. Override with the upstream curlimages/curl that ships
