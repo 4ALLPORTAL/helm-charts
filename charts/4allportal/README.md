@@ -1,6 +1,6 @@
 # 4allportal
 
-![Version: 22.1.19](https://img.shields.io/badge/Version-22.1.19-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
+![Version: 22.1.20](https://img.shields.io/badge/Version-22.1.20-informational?style=flat-square) ![AppVersion: 3.10.62](https://img.shields.io/badge/AppVersion-3.10.62-informational?style=flat-square)
 
 A Helm chart for 4ALLPORTAL version 3.10.0 and up
 
@@ -126,7 +126,7 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | fourAllPortal.hpa.minReplicas | int | `2` |  |
 | fourAllPortal.image.registry | string | `"registry.4allportal.net"` |  |
 | fourAllPortal.image.repository | string | `"4allportal"` |  |
-| fourAllPortal.image.tag | string | `"6.11.4"` |  |
+| fourAllPortal.image.tag | string | `"6.11.5"` |  |
 | fourAllPortal.ingress.additionalHosts | object | `{}` |  |
 | fourAllPortal.ingress.annotations | object | `{}` |  |
 | fourAllPortal.ingress.enabled | bool | `false` |  |
@@ -175,7 +175,7 @@ A Helm chart for 4ALLPORTAL version 3.10.0 and up
 | fourAllPortal.persistence.storage.size | string | `"100Gi"` |  |
 | fourAllPortal.podDisruptionBudget | bool | `true` |  |
 | fourAllPortal.readinessProbe.enabled | bool | `true` |  |
-| fourAllPortal.readinessProbe.failureThreshold | int | `3` |  |
+| fourAllPortal.readinessProbe.failureThreshold | int | `2` |  |
 | fourAllPortal.readinessProbe.initialDelaySeconds | int | `0` |  |
 | fourAllPortal.readinessProbe.periodSeconds | int | `5` |  |
 | fourAllPortal.readinessProbe.successThreshold | int | `1` |  |
