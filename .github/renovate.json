@@ -13,9 +13,12 @@
   ],
   "packageRules": [
     {
-      "description": "Pin digests only for GitHub Actions (SHA-pin every uses:); avoids arming digest pinning on the helm/chart managers",
+      "description": "Pin digests only for GitHub Actions (SHA-pin every uses:), not tool versions passed via with: (depType uses-with), which cannot hold a digest; avoids arming digest pinning on the helm/chart managers",
       "matchManagers": [
         "github-actions"
+      ],
+      "matchDepTypes": [
+        "action"
       ],
       "pinDigests": true
     },
