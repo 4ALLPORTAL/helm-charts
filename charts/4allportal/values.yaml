@@ -270,7 +270,7 @@ samba:
   image:
     registry: quay.io
     repository: samba.org/samba-server
-    tag: v0.9
+    tag: v0.10
   secret:
     name: ""
     key: ""
